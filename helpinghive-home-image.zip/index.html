@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpingHive - Connecting Communities, Empowering Work</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-background">
+            <img src="https://user-gen-media-assets.s3.amazonaws.com/gemini_images/651979b5-e2bc-4899-8c85-99f5969488bc.png" 
+                 alt="Plumber helping elderly couple with kitchen repair" 
+                 class="splash-background-image">
+            <div class="splash-overlay"></div>
+        </div>
+        <div class="splash-container">
+            <div class="logo">
+                <div class="logo-icon">🏠</div>
+                <h1 class="logo-text">HelpingHive</h1>
+            </div>
+            <p class="tagline">Connecting Communities, Empowering Work</p>
+            <div class="splash-buttons">
+                <button class="btn btn--primary btn--lg" id="get-started-btn">Get Started</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Selection Screen -->
+    <div id="user-selection" class="screen">
+        <div class="container">
+            <div class="header-with-logo">
+                <div class="logo-small">
+                    <span class="logo-icon-small">🏠</span>
+                    <span class="logo-text-small">HelpingHive</span>
+                </div>
+                <button class="btn-back" id="back-to-splash">← Back</button>
+            </div>
+            
+            <div class="user-selection-container">
+                <h2>Choose Your Role</h2>
+                <div class="user-type-cards">
+                    <div class="user-type-card" id="resident-card">
+                        <div class="user-type-icon">🏠</div>
+                        <h3>I'm a Resident</h3>
+                        <p>Find trusted service providers in your community for home repairs and maintenance</p>
+                        <div class="btn btn--outline">Continue as Resident</div>
+                    </div>
+                    <div class="user-type-card" id="provider-card">
+                        <div class="user-type-icon">🔧</div>
+                        <h3>I'm a Service Provider</h3>
+                        <p>Offer your services to residents and grow your business in local communities</p>
+                        <div class="btn btn--outline">Continue as Provider</div>
+                    </div>
+                </div>
+                <div class="admin-link">
+                    <a href="#" id="admin-registration-link">Colony Admin Registration →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resident Registration -->
+    <div id="resident-registration" class="screen registration-screen">
+        <div class="registration-background">
+            <div class="container">
+                <div class="header-with-logo">
+                    <div class="logo-small">
+                        <span class="logo-icon-small">🏠</span>
+                        <span class="logo-text-small">HelpingHive</span>
+                    </div>
+                    <button class="btn-back" id="back-to-user-selection">← Back</button>
+                </div>
+                
+                <div class="registration-container">
+                    <h2>Resident Registration</h2>
+                    <form class="registration-form" id="resident-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Colony/Apartment Name *</label>
+                            <input type="text" class="form-control" name="colony" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Flat/House Number *</label>
+                            <input type="text" class="form-control" name="flat" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Create Password *</label>
+                            <input type="password" class="form-control" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Register</button>
+                    </form>
+                    <p class="login-link">Already have an account? <a href="#" id="goto-login">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Provider Registration -->
+    <div id="provider-registration" class="screen registration-screen">
+        <div class="registration-background">
+            <div class="container">
+                <div class="header-with-logo">
+                    <div class="logo-small">
+                        <span class="logo-icon-small">🏠</span>
+                        <span class="logo-text-small">HelpingHive</span>
+                    </div>
+                    <button class="btn-back" id="back-to-user-selection-2">← Back</button>
+                </div>
+                
+                <div class="registration-container">
+                    <h2>Service Provider Registration</h2>
+                    <form class="registration-form" id="provider-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Service Categories *</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="services" value="plumbing"> Plumbing</label>
+                                <label><input type="checkbox" name="services" value="electrical"> Electrical</label>
+                                <label><input type="checkbox" name="services" value="painting"> Painting</label>
+                                <label><input type="checkbox" name="services" value="cleaning"> Cleaning</label>
+                                <label><input type="checkbox" name="services" value="carpentry"> Carpentry</label>
+                                <label><input type="checkbox" name="services" value="appliance"> Appliance Repair</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Service Area</label>
+                            <input type="text" class="form-control" name="area" placeholder="e.g., Sector 45, Gurgaon">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Experience (Years)</label>
+                            <select class="form-control" name="experience">
+                                <option>1-2 years</option>
+                                <option>3-5 years</option>
+                                <option>6-10 years</option>
+                                <option>10+ years</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Basic Service Charges (₹)</label>
+                            <input type="number" class="form-control" name="charges" placeholder="Starting from">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Create Password *</label>
+                            <input type="password" class="form-control" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Register</button>
+                    </form>
+                    <p class="login-link">Already have an account? <a href="#" id="goto-login-2">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Registration -->
+    <div id="admin-registration" class="screen registration-screen">
+        <div class="registration-background">
+            <div class="container">
+                <div class="header-with-logo">
+                    <div class="logo-small">
+                        <span class="logo-icon-small">🏠</span>
+                        <span class="logo-text-small">HelpingHive</span>
+                    </div>
+                    <button class="btn-back" id="back-to-user-selection-3">← Back</button>
+                </div>
+                
+                <div class="registration-container">
+                    <h2>Colony Admin Registration</h2>
+                    <form class="registration-form" id="admin-form">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Colony Name *</label>
+                            <input type="text" class="form-control" name="colony" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Admin Role *</label>
+                            <select class="form-control" name="role" required>
+                                <option value="">Select Role</option>
+                                <option>President</option>
+                                <option>Secretary</option>
+                                <option>Treasurer</option>
+                                <option>Committee Member</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Create Password *</label>
+                            <input type="password" class="form-control" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Register</button>
+                    </form>
+                    <p class="login-link">Already have an account? <a href="#" id="goto-login-3">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="container">
+            <div class="header-with-logo">
+                <div class="logo-small">
+                    <span class="logo-icon-small">🏠</span>
+                    <span class="logo-text-small">HelpingHive</span>
+                </div>
+                <button class="btn-back" id="back-to-user-selection-4">← Back</button>
+            </div>
+            
+            <div class="login-container">
+                <h2>Welcome Back</h2>
+                <form class="login-form" id="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Email or Phone</label>
+                        <input type="text" class="form-control" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Login as</label>
+                        <select class="form-control" id="loginUserType">
+                            <option value="resident">Resident</option>
+                            <option value="provider">Service Provider</option>
+                            <option value="admin">Colony Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                </form>
+                <p class="register-link">Don't have an account? <a href="#" id="goto-register">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Search Screen (Main Screen after login) -->
+    <div id="services-screen" class="screen">
+        <div class="container">
+            <div class="services-header">
+                <div class="logo-small">
+                    <span class="logo-icon-small">🏠</span>
+                    <span class="logo-text-small">HelpingHive</span>
+                </div>
+                <div class="user-menu">
+                    <button class="btn btn--outline btn--sm" id="profile-btn">Profile</button>
+                    <button class="btn btn--outline btn--sm" id="logout-btn">Logout</button>
+                </div>
+            </div>
+
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" id="serviceSearch" class="form-control" placeholder="Search for services (plumber, electrician, etc.)">
+                </div>
+                <button class="btn btn--secondary emergency-btn" id="emergency-btn">🚨 Emergency</button>
+            </div>
+
+            <div class="filters-section">
+                <div class="filters">
+                    <select class="form-control filter-select" id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Painting">Painting</option>
+                        <option value="Cleaning">Cleaning</option>
+                        <option value="Carpentry">Carpentry</option>
+                        <option value="Appliance Repair">Appliance Repair</option>
+                    </select>
+                    <select class="form-control filter-select" id="ratingFilter">
+                        <option value="">All Ratings</option>
+                        <option value="4.5">4.5+ Stars</option>
+                        <option value="4.0">4.0+ Stars</option>
+                        <option value="3.5">3.5+ Stars</option>
+                    </select>
+                    <select class="form-control filter-select" id="priceFilter">
+                        <option value="">All Prices</option>
+                        <option value="0-200">₹0-200</option>
+                        <option value="200-300">₹200-300</option>
+                        <option value="300+">₹300+</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="categories-section">
+                <h3>Quick Categories</h3>
+                <div class="category-grid" id="categoryGrid">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="providers-section">
+                <h3>Available Service Providers</h3>
+                <div class="providers-grid" id="providersGrid">
+                    <!-- Providers will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Screen -->
+    <div id="emergency-screen" class="screen">
+        <div class="container">
+            <div class="header-with-logo">
+                <div class="logo-small">
+                    <span class="logo-icon-small">🏠</span>
+                    <span class="logo-text-small">HelpingHive</span>
+                </div>
+                <button class="btn-back" id="back-to-services">← Back</button>
+            </div>
+            
+            <div class="emergency-container">
+                <div class="emergency-header">
+                    <div class="emergency-icon">🚨</div>
+                    <h2>Emergency Request</h2>
+                    <p>We'll notify all available providers in your area immediately</p>
+                </div>
+                
+                <form class="emergency-form" id="emergency-form">
+                    <div class="form-group">
+                        <label class="form-label">Emergency Type *</label>
+                        <select class="form-control" name="type" required>
+                            <option value="">Select Emergency Type</option>
+                            <option>Water leakage</option>
+                            <option>Power outage</option>
+                            <option>Gas leak</option>
+                            <option>Lock repair</option>
+                            <option>Pipe burst</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea class="form-control" name="description" rows="4" placeholder="Describe the emergency in detail..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Location *</label>
+                        <input type="text" class="form-control" name="location" placeholder="Building name, flat number" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width emergency-submit">Send Emergency Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Service</h3>
+                <button class="modal-close" id="modal-close">×</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="profile-screen" class="screen">
+        <div class="container">
+            <div class="header-with-logo">
+                <div class="logo-small">
+                    <span class="logo-icon-small">🏠</span>
+                    <span class="logo-text-small">HelpingHive</span>
+                </div>
+                <button class="btn-back" id="back-to-services-2">← Back</button>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <h2 id="profileName">Your Name</h2>
+                    <p id="profileType">Resident</p>
+                </div>
+                
+                <div class="profile-sections">
+                    <div class="profile-section">
+                        <h3>Recent Bookings</h3>
+                        <div class="booking-history">
+                            <div class="booking-item">
+                                <div class="booking-info">
+                                    <strong>Rajesh Kumar - Plumbing</strong>
+                                    <p>Pipe repair completed</p>
+                                    <span class="booking-date">Sept 15, 2025</span>
+                                </div>
+                                <div class="status status--success">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
